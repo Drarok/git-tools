@@ -77,6 +77,10 @@ async function main() {
       case "rm":
           await rmDefaultBranch(config, repo);
           break;
+      case "help":
+      case "--help":
+        help();
+        break;
       default:
         throw new Error(`Invalid command: ${command}`);
     }

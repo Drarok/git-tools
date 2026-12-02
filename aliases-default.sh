@@ -18,7 +18,6 @@ function __git_tools_merge_origin {
 }
 
 alias gb='git branch'
-alias gdb="_git_tools_default_branch"
 alias gfp="git fetch --prune"
 alias gmom="__git_tools_merge_origin"
 alias gpfl="git push --force-with-lease"
@@ -29,3 +28,4 @@ alias grm="__git_tools_git_rebase"
 alias gs="git switch"
 alias gsp="git stash push"
 alias gst="git status"
+alias gtdb="_git_tools_default_branch"
