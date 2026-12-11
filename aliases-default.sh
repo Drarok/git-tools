@@ -1,5 +1,6 @@
 alias gb='git branch'
 alias gfp="git fetch --prune"
+alias gsq="_git_tools_squashed"
 alias gmom="_git_tools_merge_origin"
 alias gpfl="git push --force-with-lease"
 alias gpp="git pull --prune"
