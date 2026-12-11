@@ -24,6 +24,45 @@ function _git_tools_default_branch {
   node "$ROOT_DIR/default-branch.mjs" "$GIT_ROOT" "$@"
 }
 
+function _git_tools_squashed {
+  case "${1:-}" in
+    --cleanup|-C) cleanup=true ;;
+    *) cleanup=false ;;
+  esac
+
+  function squashed {
+    if "$cleanup"; then
+      git branch -D "$1"
+    else
+      echo "$1"
+    fi
+  }
+
+  git fetch --prune origin
+
+  main_branch=$(_git_tools_default_branch)
+  target=origin/$main_branch
+
+  git for-each-ref --format='%(refname:short)' refs/heads/ | while IFS= read -r branch; do
+    case "$branch" in
+      main|master|develop|release/*) continue ;;
+    esac
+
+    base=$(git merge-base "$target" "$branch") || continue
+
+    if git merge-base --is-ancestor "$branch" "$target"; then
+      continue
+    fi
+
+    squash=$(git commit-tree "$branch^{tree}" \
+      -p "$base" -m "Temporary squash check") || continue
+
+    case "$(git cherry "$target" "$squash")" in
+      "- "*) squashed "$branch" ;;
+    esac
+  done
+}
+
 function _git_tools_alias_path {
   CANDIDATES=("aliases.sh" "aliases-default.sh")
   for CANDIDATE_NAME in ${CANDIDATES[@]}; do
